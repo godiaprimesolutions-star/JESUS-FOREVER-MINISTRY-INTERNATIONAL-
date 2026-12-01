@@ -13,7 +13,6 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    // API health check and database connection test
     if (path === "/api/health" && request.method === "GET") {
       try {
         if (!env.DB) {
@@ -43,7 +42,6 @@ export default {
       }
     }
 
-    // Reject unknown API routes
     if (path.startsWith("/api/")) {
       return json({
         ok: false,
@@ -51,10 +49,6 @@ export default {
       }, 404);
     }
 
-    return json({
-      ok: true,
-      service: "JFM API",
-      message: "Worker is running."
-    });
+    return env.ASSETS.fetch(request);
   }
 };
